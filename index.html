@@ -1,1 +1,1048 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fahmi Fashion — Toko Baju Modern di Kedawung, Kediri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF8F5',
+            sand: '#E8E2D9',
+            espresso: '#1C1917',
+            stoneMuted: '#6B625B',
+            terracotta: '#9A5B32',
+            terracottaDark: '#7D4724',
+            sage: '#4A5D4E',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .glass-nav {
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-lift {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -18px rgba(28, 25, 23, 0.14);
+    }
+    .modal-backdrop {
+      background: rgba(28, 25, 23, 0.55);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-espresso overflow-x-hidden">
 
+  <!-- Sticky Navigation -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-sand/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#beranda" class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-espresso whitespace-nowrap">
+        Fahmi <span class="italic text-terracotta">Fashion</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stoneMuted">
+        <a href="#koleksi" class="hover:text-espresso transition-colors whitespace-nowrap">Koleksi</a>
+        <a href="#keunggulan" class="hover:text-espresso transition-colors whitespace-nowrap">Tentang</a>
+        <a href="#ulasan" class="hover:text-espresso transition-colors whitespace-nowrap">Ulasan</a>
+        <a href="#lokasi" class="hover:text-espresso transition-colors whitespace-nowrap">Lokasi</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://wa.me/6285735781505?text=Halo%20Fahmi%20Fashion%2C%20saya%20ingin%20tanya%20koleksi%20baju%20yang%20tersedia."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 bg-espresso hover:bg-terracotta text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-full transition-colors whitespace-nowrap"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Chat WhatsApp</span>
+        </a>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Buka menu navigasi"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-espresso hover:bg-sand/60 transition-colors"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-sand bg-ivory px-4 py-4 space-y-2 shadow-lg">
+      <a href="#koleksi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-espresso hover:bg-sand/50">Koleksi</a>
+      <a href="#keunggulan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-espresso hover:bg-sand/50">Tentang Toko</a>
+      <a href="#ulasan" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-espresso hover:bg-sand/50">Ulasan Google Maps</a>
+      <a href="#lokasi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-espresso hover:bg-sand/50">Lokasi & Jam Buka</a>
+      <a
+        href="https://wa.me/6285735781505?text=Halo%20Fahmi%20Fashion%2C%20saya%20ingin%20tanya%20koleksi%20baju%20yang%20tersedia."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 w-full inline-flex items-center justify-center gap-2 bg-espresso text-white text-sm font-medium px-4 py-2.5 rounded-full"
+      >
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>Hubungi via WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-16 min-h-[82vh] flex items-center overflow-hidden">
+      <img
+        src="hero.jpg"
+        alt="Interior butik pakaian modern Fahmi Fashion"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#1C1917]/82 via-[#1C1917]/58 to-[#1C1917]/25"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2.5 mb-6">
+            <span id="liveStatusBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/95 text-espresso shadow-sm">
+              <span id="liveStatusDot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span id="liveStatusText">Buka Setiap Hari · 09.00 – 19.00 WIB</span>
+            </span>
+            <a href="#ulasan" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-terracotta text-white hover:bg-terracottaDark transition-colors shadow-sm">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+              <span>4.8 / 5.0 · 11 Ulasan Google Maps</span>
+            </a>
+          </div>
+
+          <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-stone-200 font-medium mb-3">
+            Kedawung · Kec. Mojo · Kabupaten Kediri
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.12] tracking-tight">
+            Gaya Elegan &amp; Nyaman untuk Setiap Kesempatan
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-stone-200/95 leading-relaxed max-w-xl">
+            Temukan pilihan busana harian, atasan wanita, busana muslim modern, dan kemeja pria di <strong class="text-white font-semibold">Fahmi Fashion</strong> — mudah dikunjungi langsung di Jl. Raya Kedawung.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#koleksi"
+              class="inline-flex items-center gap-2 bg-white hover:bg-ivory text-espresso font-semibold text-sm px-6 py-3.5 rounded-full transition-colors shadow-md"
+            >
+              <span>Jelajahi Koleksi</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x2e78fed6e967b297:0x55897fe2f418aa7f?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 border border-white/60 hover:bg-white/15 text-white font-medium text-sm px-6 py-3.5 rounded-full transition-colors"
+            >
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span>Petunjuk Arah</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Store Highlights -->
+    <section id="keunggulan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-terracotta flex items-center justify-center shrink-0">
+            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-espresso">Rating 4.8 / 5.0</p>
+            <p class="text-xs text-stoneMuted mt-0.5 leading-relaxed">Berdasarkan 11 ulasan pelanggan di Google Maps.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-sage flex items-center justify-center shrink-0">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-espresso">Buka Setiap Hari</p>
+            <p class="text-xs text-stoneMuted mt-0.5 leading-relaxed">Senin – Minggu, pukul 09.00 hingga 19.00 WIB.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-stone-100 text-espresso flex items-center justify-center shrink-0">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-espresso">Lokasi Strategis</p>
+            <p class="text-xs text-stoneMuted mt-0.5 leading-relaxed">Jl. Raya Kedawung, Kec. Mojo, Kab. Kediri.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-stone-100 text-espresso flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-espresso">Nyaman &amp; Praktis</p>
+            <p class="text-xs text-stoneMuted mt-0.5 leading-relaxed">Tersedia fasilitas toilet &amp; cocok untuk belanja cepat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection Showcase -->
+    <section id="koleksi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-2">Katalog Kategori</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso tracking-tight">
+            Inspirasi Koleksi Busana
+          </h2>
+          <p class="text-sm sm:text-base text-stoneMuted mt-2 max-w-xl">
+            Kategori pilihan untuk tampilan harian hingga acara spesial. Hubungi WhatsApp kami untuk mengecek stok dan harga terbaru di toko.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-espresso text-white">
+            Semua
+          </button>
+          <button type="button" data-filter="wanita" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-white text-stoneMuted border border-sand hover:border-espresso/40 hover:text-espresso">
+            Wanita
+          </button>
+          <button type="button" data-filter="muslim" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-white text-stoneMuted border border-sand hover:border-espresso/40 hover:text-espresso">
+            Busana Muslim
+          </button>
+          <button type="button" data-filter="pria" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-white text-stoneMuted border border-sand hover:border-espresso/40 hover:text-espresso">
+            Pria
+          </button>
+        </div>
+      </div>
+
+      <div id="collectionGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+
+      <div class="mt-8 rounded-2xl border border-dashed border-sand bg-white/70 px-5 py-3.5 text-xs sm:text-sm text-stoneMuted flex items-start sm:items-center gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 text-terracotta shrink-0 mt-0.5 sm:mt-0"></i>
+        <span>Foto katalog di atas merupakan ilustrasi tampilan kategori busana. Ketersediaan model, ukuran, dan harga aktual dapat dikonfirmasi langsung di toko atau melalui WhatsApp <strong class="text-espresso">0857-3578-1505</strong>.</span>
+      </div>
+    </section>
+
+    <!-- Google Maps Reviews Section -->
+    <section id="ulasan" class="bg-white border-y border-sand py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-2">Kata Pelanggan</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso tracking-tight">
+              Ulasan Google Maps
+            </h2>
+            <p class="text-sm sm:text-base text-stoneMuted mt-2 max-w-2xl">
+              Ringkasan penilaian resmi Fahmi Fashion di Google Maps serta area untuk menampilkan komentar langsung dari pelanggan.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              id="openAddReviewBtn"
+              class="inline-flex items-center gap-2 bg-espresso hover:bg-terracotta text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Tambah Ulasan dari Maps</span>
+            </button>
+            <a
+              href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x2e78fed6e967b297:0x55897fe2f418aa7f?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 border border-sand hover:border-espresso text-espresso text-sm font-medium px-5 py-2.5 rounded-full transition-colors bg-ivory"
+            >
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>Buka di Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Verified Summary Banner -->
+        <div class="rounded-3xl bg-ivory border border-sand p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+          <div class="flex items-center gap-5 sm:gap-7">
+            <div class="text-center pr-5 sm:pr-7 border-r border-sand">
+              <div class="font-serif text-5xl sm:text-6xl font-semibold text-espresso leading-none">4.8</div>
+              <div class="text-xs text-stoneMuted mt-1.5 font-medium">dari 5.0</div>
+            </div>
+            <div>
+              <div class="flex items-center gap-1 text-amber-500 mb-2" aria-label="Rating 4.8 dari 5 bintang">
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star-half" class="w-5 h-5 fill-current"></i>
+              </div>
+              <p class="text-base sm:text-lg font-semibold text-espresso">11 ulasan terverifikasi di Google Maps</p>
+              <p class="text-xs sm:text-sm text-stoneMuted mt-1 max-w-lg leading-relaxed">
+                Teks komentar individual tidak dapat diambil otomatis dari Google Maps pada pratinjau ini. Klik <strong class="text-espresso">Buka di Google Maps</strong> untuk membaca seluruh 11 ulasan asli, atau salin ulasan tersebut menggunakan tombol <strong class="text-espresso">Tambah Ulasan dari Maps</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div id="reviewFilterWrap" class="flex flex-wrap gap-2 shrink-0 hidden">
+            <button type="button" data-rfilter="all" class="rfilter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-espresso text-white">Semua</button>
+            <button type="button" data-rfilter="5" class="rfilter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand text-stoneMuted hover:text-espresso">5★</button>
+            <button type="button" data-rfilter="4" class="rfilter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand text-stoneMuted hover:text-espresso">4★</button>
+            <button type="button" data-rfilter="low" class="rfilter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand text-stoneMuted hover:text-espresso">≤3★</button>
+          </div>
+        </div>
+
+        <!-- Reviews Grid / Empty State -->
+        <div id="reviewsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Location, Hours & Contact -->
+    <section id="lokasi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-2">Kunjungi Kami</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso tracking-tight">
+          Lokasi &amp; Jam Operasional
+        </h2>
+        <p class="text-sm sm:text-base text-stoneMuted mt-2">
+          Silakan mampir langsung ke toko kami di Kedawung atau hubungi nomor berikut untuk pertanyaan seputar koleksi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <!-- Address & Contact Card -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-sand p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div class="space-y-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta mb-2">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                Alamat Toko
+              </span>
+              <p class="text-lg sm:text-xl font-medium text-espresso leading-relaxed">
+                3WHV+6Q6, Jl. Raya Kedawung, RT.01/RW.05, Tamban, Kedawung, Kec. Mojo, Kabupaten Kediri, Jawa Timur 64162
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2.5">
+                <a
+                  href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x2e78fed6e967b297:0x55897fe2f418aa7f?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 bg-espresso hover:bg-terracotta text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition-colors"
+                >
+                  <i data-lucide="navigation" class="w-4 h-4"></i>
+                  <span>Buka di Google Maps</span>
+                </a>
+                <button
+                  type="button"
+                  id="copyAddressBtn"
+                  class="inline-flex items-center gap-2 border border-sand hover:border-espresso text-espresso text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition-colors bg-ivory"
+                >
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Salin Alamat</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="border-t border-sand pt-6">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-terracotta mb-2">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                Telepon &amp; WhatsApp
+              </span>
+              <p class="text-2xl font-serif font-semibold text-espresso">0857-3578-1505</p>
+              <div class="mt-4 flex flex-wrap gap-2.5">
+                <a
+                  href="https://wa.me/6285735781505?text=Halo%20Fahmi%20Fashion%2C%20saya%20ingin%20bertanya%20mengenai%20produk%20di%20toko."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 bg-sage hover:bg-espresso text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition-colors"
+                >
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Chat WhatsApp</span>
+                </a>
+                <a
+                  href="tel:085735781505"
+                  class="inline-flex items-center gap-2 border border-sand hover:border-espresso text-espresso text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition-colors bg-ivory"
+                >
+                  <i data-lucide="phone-call" class="w-4 h-4"></i>
+                  <span>Telepon Langsung</span>
+                </a>
+                <button
+                  type="button"
+                  id="copyPhoneBtn"
+                  class="inline-flex items-center gap-2 border border-sand hover:border-espresso text-espresso text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition-colors bg-ivory"
+                >
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Salin Nomor</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-sand flex flex-wrap gap-x-6 gap-y-2 text-xs text-stoneMuted">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sage"></i>
+              Fasilitas Toilet Tersedia
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sage"></i>
+              Cocok untuk Kunjungan Cepat
+            </span>
+          </div>
+        </div>
+
+        <!-- Hours Card -->
+        <div class="lg:col-span-5 bg-espresso text-stone-100 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold">Jam Buka</span>
+              <h3 class="font-serif text-2xl font-semibold text-white mt-1">Jadwal Harian</h3>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+              <i data-lucide="clock" class="w-5 h-5 text-amber-300"></i>
+            </div>
+          </div>
+
+          <ul id="hoursList" class="divide-y divide-white/10 text-sm"></ul>
+
+          <div class="mt-6 pt-5 border-t border-white/10 text-xs text-stone-300 leading-relaxed">
+            Waktu ditampilkan dalam zona waktu Indonesia Barat (<strong class="text-white">WIB</strong>). Jam buka dapat berbeda saat hari libur nasional.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#161412] text-stone-300 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <a href="#beranda" class="font-serif text-2xl font-semibold text-white">
+          Fahmi <span class="italic text-amber-400">Fashion</span>
+        </a>
+        <p class="text-xs sm:text-sm text-stone-400 mt-2 max-w-sm leading-relaxed">
+          Jl. Raya Kedawung, RT.01/RW.05, Tamban, Kedawung, Kec. Mojo, Kabupaten Kediri, Jawa Timur 64162.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-sm text-stone-400">
+        <a href="#koleksi" class="hover:text-white transition-colors">Koleksi</a>
+        <a href="#keunggulan" class="hover:text-white transition-colors">Tentang</a>
+        <a href="#ulasan" class="hover:text-white transition-colors">Ulasan</a>
+        <a href="#lokasi" class="hover:text-white transition-colors">Lokasi</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-500">
+      <span>© <span id="yearNow"></span> Fahmi Fashion Kediri. Seluruh hak cipta dilindungi.</span>
+      <span>Rating Google Maps: 4.8 / 5.0 (11 ulasan)</span>
+    </div>
+  </footer>
+
+  <!-- Collection Detail Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-sand relative max-h-[90vh] flex flex-col">
+      <button
+        type="button"
+        id="closeProductModal"
+        aria-label="Tutup detail kategori"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-espresso flex items-center justify-center shadow"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="aspect-[16/10] w-full bg-sand/40 overflow-hidden shrink-0">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <span id="modalBadge" class="inline-block text-xs font-semibold uppercase tracking-wider text-terracotta mb-2"></span>
+        <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-espresso"></h3>
+        <p id="modalDesc" class="text-sm sm:text-base text-stoneMuted mt-3 leading-relaxed"></p>
+        <div id="modalTags" class="flex flex-wrap gap-2 mt-5"></div>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a
+            id="modalWaLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-espresso hover:bg-terracotta text-white text-sm font-medium px-5 py-3 rounded-full transition-colors"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Tanya Stok &amp; Harga via WhatsApp</span>
+          </a>
+          <button
+            type="button"
+            id="modalCopyMsgBtn"
+            class="inline-flex items-center gap-2 border border-sand hover:border-espresso text-espresso text-sm font-medium px-5 py-3 rounded-full transition-colors"
+          >
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Salin Pesan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Google Maps Review Modal -->
+  <div id="addReviewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addReviewTitle">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-sand p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        id="closeAddReviewModal"
+        aria-label="Tutup form ulasan"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-ivory hover:bg-sand/60 text-espresso flex items-center justify-center"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <h3 id="addReviewTitle" class="font-serif text-2xl font-semibold text-espresso">Tambah Ulasan dari Google Maps</h3>
+      <p class="text-xs sm:text-sm text-stoneMuted mt-1.5 leading-relaxed">
+        Salin komentar asli dari halaman Google Maps Fahmi Fashion agar langsung tampil rapi di website ini.
+      </p>
+
+      <form id="addReviewForm" class="mt-6 space-y-4">
+        <div>
+          <label for="reviewerName" class="block text-xs font-semibold text-espresso uppercase tracking-wider mb-1.5">Nama Pengulas</label>
+          <input
+            id="reviewerName"
+            type="text"
+            required
+            placeholder="Contoh: Budi Santoso"
+            class="w-full rounded-xl border border-sand bg-ivory px-4 py-2.5 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="reviewRating" class="block text-xs font-semibold text-espresso uppercase tracking-wider mb-1.5">Rating Bintang</label>
+            <select
+              id="reviewRating"
+              class="w-full rounded-xl border border-sand bg-ivory px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta"
+            >
+              <option value="5">5 Bintang</option>
+              <option value="4">4 Bintang</option>
+              <option value="3">3 Bintang</option>
+              <option value="2">2 Bintang</option>
+              <option value="1">1 Bintang</option>
+            </select>
+          </div>
+          <div>
+            <label for="reviewTime" class="block text-xs font-semibold text-espresso uppercase tracking-wider mb-1.5">Waktu Ulasan</label>
+            <input
+              id="reviewTime"
+              type="text"
+              placeholder="Contoh: 2 bulan lalu"
+              class="w-full rounded-xl border border-sand bg-ivory px-4 py-2.5 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="reviewComment" class="block text-xs font-semibold text-espresso uppercase tracking-wider mb-1.5">Isi Komentar</label>
+          <textarea
+            id="reviewComment"
+            rows="4"
+            required
+            placeholder="Tempel teks ulasan asli dari Google Maps di sini..."
+            class="w-full rounded-xl border border-sand bg-ivory px-4 py-2.5 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta resize-none"
+          ></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            type="button"
+            id="cancelAddReviewBtn"
+            class="px-4 py-2.5 rounded-full text-sm font-medium text-stoneMuted hover:bg-sand/40 transition-colors"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-full text-sm font-medium bg-espresso hover:bg-terracotta text-white transition-colors"
+          >
+            Tampilkan Ulasan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-espresso text-white text-sm font-medium px-4 py-3 rounded-full shadow-xl border border-white/10">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Berhasil disalin</span>
+  </div>
+
+  <script>
+    const STORE_ADDRESS = '3WHV+6Q6, Jl. Raya Kedawung, RT.01/RW.05, Tamban, Kedawung, Kec. Mojo, Kabupaten Kediri, Jawa Timur 64162';
+    const STORE_PHONE = '0857-3578-1505';
+    const STORE_WA = '6285735781505';
+    const MAPS_URL = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x2e78fed6e967b297:0x55897fe2f418aa7f?entry=gemini&utm_source=gemini&utm_campaign=gem-default';
+
+    const COLLECTIONS = [
+      {
+        id: 'atasan-wanita',
+        category: 'wanita',
+        categoryLabel: 'Wanita',
+        title: 'Atasan & Tunik Kasual',
+        subtitle: 'Kemeja linen, blouse harian, dan tunik bernuansa earth-tone.',
+        description: 'Pilihan atasan wanita bergaya bersih dan nyaman dipakai seharian, mudah dipadupadankan untuk aktivitas harian maupun santai di akhir pekan. Hubungi WhatsApp kami untuk menanyakan ketersediaan warna dan ukuran terbaru di toko.',
+        image: 'wanita.jpg',
+        tags: ['Blouse Harian', 'Tunik', 'Kemeja Kasual', 'Tanya Stok di WA']
+      },
+      {
+        id: 'busana-muslim',
+        category: 'muslim',
+        categoryLabel: 'Busana Muslim',
+        title: 'Gamis & Busana Muslim Modern',
+        subtitle: 'Siluet anggun dan sederhana untuk pengajian maupun acara keluarga.',
+        description: 'Koleksi busana muslim dengan potongan rapi dan warna-warna hangat yang timeless, cocok dipadukan bersama hijab senada. Silakan kunjungi Fahmi Fashion atau kirim pesan WhatsApp untuk melihat model terbaru.',
+        image: 'muslim.jpg',
+        tags: ['Gamis', 'Hijab Senada', 'Acara Keluarga', 'Tanya Stok di WA']
+      },
+      {
+        id: 'kemeja-pria',
+        category: 'pria',
+        categoryLabel: 'Pria',
+        title: 'Kemeja Pria & Baju Koko',
+        subtitle: 'Kemeja kasual rapi dan koko bernuansa netral untuk segala usia.',
+        description: 'Rangkaian kemeja katun dan baju koko berpotongan bersih yang nyaman dikenakan untuk kegiatan sehari-hari, kerja santai, maupun ibadah. Konfirmasi stok dan ukuran langsung melalui WhatsApp toko.',
+        image: 'pria.jpg',
+        tags: ['Kemeja Kasual', 'Baju Koko', 'Warna Netral', 'Tanya Stok di WA']
+      }
+    ];
+
+    const DAYS_ID = [
+      { idx: 1, name: 'Senin', hours: '09.00 – 19.00 WIB' },
+      { idx: 2, name: 'Selasa', hours: '09.00 – 19.00 WIB' },
+      { idx: 3, name: 'Rabu', hours: '09.00 – 19.00 WIB' },
+      { idx: 4, name: 'Kamis', hours: '09.00 – 19.00 WIB' },
+      { idx: 5, name: 'Jumat', hours: '09.00 – 19.00 WIB' },
+      { idx: 6, name: 'Sabtu', hours: '09.00 – 19.00 WIB' },
+      { idx: 0, name: 'Minggu', hours: '09.00 – 19.00 WIB' }
+    ];
+
+    const STORAGE_KEY = 'fahmi_fashion_gmaps_reviews_v1';
+    let currentCategory = 'all';
+    let currentReviewFilter = 'all';
+    let activeProductMsg = '';
+    let toastTimer = null;
+
+    function loadReviews() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    let customReviews = loadReviews();
+
+    function saveReviews() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customReviews));
+      } catch (e) {
+        // Ignore storage errors in restricted previews
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function copyText(value, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(value, successMsg));
+      } else {
+        fallbackCopy(value, successMsg);
+      }
+    }
+
+    function fallbackCopy(value, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Gagal menyalin teks');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function updateLiveStatusAndHours() {
+      let hour = 10;
+      let dayIdx = 1;
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Jakarta',
+          hour: 'numeric',
+          hour12: false,
+          weekday: 'short'
+        }).formatToParts(now);
+        const hPart = parts.find(p => p.type === 'hour');
+        const wPart = parts.find(p => p.type === 'weekday');
+        if (hPart) hour = parseInt(hPart.value, 10) % 24;
+        const mapDay = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        if (wPart && wPart.value in mapDay) dayIdx = mapDay[wPart.value];
+      } catch (e) {
+        const d = new Date();
+        hour = d.getHours();
+        dayIdx = d.getDay();
+      }
+
+      const isOpen = hour >= 9 && hour < 19;
+      const dot = document.getElementById('liveStatusDot');
+      const text = document.getElementById('liveStatusText');
+      if (dot && text) {
+        dot.className = isOpen
+          ? 'w-2 h-2 rounded-full bg-emerald-600'
+          : 'w-2 h-2 rounded-full bg-amber-600';
+        text.textContent = isOpen
+          ? 'Sedang Buka · Tutup pukul 19.00 WIB'
+          : 'Sedang Tutup · Buka kembali 09.00 WIB';
+      }
+
+      const list = document.getElementById('hoursList');
+      if (list) {
+        list.innerHTML = DAYS_ID.map(d => {
+          const isToday = d.idx === dayIdx;
+          return `
+            <li class="py-3 flex items-center justify-between ${isToday ? 'text-amber-300 font-semibold' : 'text-stone-300'}">
+              <span class="flex items-center gap-2">
+                ${d.name}
+                ${isToday ? '<span class="text-[10px] uppercase tracking-wider bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full">Hari Ini</span>' : ''}
+              </span>
+              <span>${d.hours}</span>
+            </li>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderCollections() {
+      const grid = document.getElementById('collectionGrid');
+      if (!grid) return;
+      const items = currentCategory === 'all'
+        ? COLLECTIONS
+        : COLLECTIONS.filter(c => c.category === currentCategory);
+
+      grid.innerHTML = items.map(item => `
+        <article class="card-lift bg-white rounded-3xl overflow-hidden border border-sand flex flex-col cursor-pointer group" data-product-id="${escapeHtml(item.id)}">
+          <div class="aspect-[4/3] overflow-hidden bg-sand/30 relative">
+            <img
+              src="${item.image}"
+              alt="${escapeHtml(item.title)}"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur text-espresso text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+              ${escapeHtml(item.categoryLabel)}
+            </span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-espresso group-hover:text-terracotta transition-colors">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="text-sm text-stoneMuted mt-2 leading-relaxed">
+                ${escapeHtml(item.subtitle)}
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-sand/70 flex items-center justify-between text-xs font-semibold text-espresso">
+              <span>Lihat detail kategori</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-terracotta transition-transform group-hover:translate-x-1"></i>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-product-id]').forEach(card => {
+        card.addEventListener('click', () => openProductModal(card.dataset.productId));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openProductModal(id) {
+      const item = COLLECTIONS.find(c => c.id === id);
+      if (!item) return;
+      document.getElementById('modalImg').src = item.image;
+      document.getElementById('modalImg').alt = item.title;
+      document.getElementById('modalBadge').textContent = item.categoryLabel;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDesc').textContent = item.description;
+      document.getElementById('modalTags').innerHTML = item.tags.map(t =>
+        `<span class="px-3 py-1 rounded-full text-xs font-medium bg-ivory border border-sand text-espresso">${escapeHtml(t)}</span>`
+      ).join('');
+
+      activeProductMsg = `Halo Fahmi Fashion, saya ingin menanyakan stok dan harga untuk kategori ${item.title}.`;
+      document.getElementById('modalWaLink').href = `https://wa.me/${STORE_WA}?text=${encodeURIComponent(activeProductMsg)}`;
+      document.getElementById('productModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+
+    function renderStars(count) {
+      const rating = Math.max(1, Math.min(5, Number(count) || 5));
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        html += `<i data-lucide="star" class="w-4 h-4 ${i <= rating ? 'fill-amber-500 text-amber-500' : 'text-stone-300'}"></i>`;
+      }
+      return html;
+    }
+
+    function renderReviews() {
+      const container = document.getElementById('reviewsContainer');
+      const filterWrap = document.getElementById('reviewFilterWrap');
+      if (!container || !filterWrap) return;
+
+      if (customReviews.length === 0) {
+        filterWrap.classList.add('hidden');
+        container.innerHTML = `
+          <div class="rounded-3xl border border-dashed border-sand bg-ivory/60 p-8 sm:p-10 text-center max-w-3xl mx-auto">
+            <div class="w-12 h-12 rounded-2xl bg-white border border-sand flex items-center justify-center mx-auto text-terracotta mb-4 shadow-sm">
+              <i data-lucide="message-square-quote" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Belum Ada Komentar yang Ditambahkan</h3>
+            <p class="text-sm text-stoneMuted mt-2 max-w-xl mx-auto leading-relaxed">
+              Demi menjaga keaslian ulasan pelanggan, kami tidak menampilkan komentar fiktif. Anda dapat membaca 11 ulasan asli langsung di Google Maps, atau menempelkan ulasan asli tersebut ke halaman ini.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="${MAPS_URL}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-espresso hover:bg-terracotta text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
+              >
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                <span>Baca 11 Ulasan di Google Maps</span>
+              </a>
+              <button
+                type="button"
+                id="emptyStateAddBtn"
+                class="inline-flex items-center gap-2 border border-sand hover:border-espresso bg-white text-espresso text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Tambah Komentar Asli</span>
+              </button>
+            </div>
+          </div>
+        `;
+        const btn = document.getElementById('emptyStateAddBtn');
+        if (btn) btn.addEventListener('click', openAddReviewModal);
+      } else {
+        filterWrap.classList.remove('hidden');
+        const filtered = customReviews.filter(r => {
+          if (currentReviewFilter === 'all') return true;
+          if (currentReviewFilter === '5') return Number(r.rating) === 5;
+          if (currentReviewFilter === '4') return Number(r.rating) === 4;
+          if (currentReviewFilter === 'low') return Number(r.rating) <= 3;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="rounded-2xl border border-sand bg-ivory p-8 text-center text-sm text-stoneMuted">
+              Tidak ada ulasan dengan filter bintang tersebut.
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${filtered.map(r => {
+                const initial = (r.name || 'P').trim().charAt(0).toUpperCase();
+                return `
+                  <article class="rounded-3xl bg-ivory border border-sand p-6 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                          <div class="w-10 h-10 rounded-full bg-espresso text-white font-semibold text-sm flex items-center justify-center shrink-0">
+                            ${escapeHtml(initial)}
+                          </div>
+                          <div>
+                            <p class="text-sm font-semibold text-espresso">${escapeHtml(r.name)}</p>
+                            <p class="text-xs text-stoneMuted">${escapeHtml(r.time || 'Ulasan Google Maps')}</p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          data-delete-review="${escapeHtml(r.id)}"
+                          aria-label="Hapus ulasan"
+                          class="text-stoneMuted hover:text-red-600 p-1 rounded-lg transition-colors"
+                        >
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                      <div class="flex items-center gap-0.5 mt-4">
+                        ${renderStars(r.rating)}
+                      </div>
+                      <p class="text-sm text-espresso/90 leading-relaxed mt-3">
+                        “${escapeHtml(r.comment)}”
+                      </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-sand/70 flex items-center justify-between text-[11px] text-stoneMuted font-medium">
+                      <span>Sumber: Google Maps</span>
+                      <span>Fahmi Fashion</span>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+
+          container.querySelectorAll('[data-delete-review]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.deleteReview;
+              customReviews = customReviews.filter(item => item.id !== id);
+              saveReviews();
+              renderReviews();
+              showToast('Ulasan dihapus');
+            });
+          });
+        }
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openAddReviewModal() {
+      document.getElementById('addReviewModal').classList.remove('hidden');
+      document.getElementById('reviewerName').focus();
+    }
+
+    function closeAddReviewModal() {
+      document.getElementById('addReviewModal').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-white text-stoneMuted border border-sand hover:border-espresso/40 hover:text-espresso';
+          });
+          btn.className = 'filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors bg-espresso text-white';
+          renderCollections();
+        });
+      });
+
+      document.querySelectorAll('.rfilter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentReviewFilter = btn.dataset.rfilter;
+          document.querySelectorAll('.rfilter-btn').forEach(b => {
+            b.className = 'rfilter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-sand text-stoneMuted hover:text-espresso';
+          });
+          btn.className = 'rfilter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-espresso text-white';
+          renderReviews();
+        });
+      });
+
+      document.getElementById('copyAddressBtn').addEventListener('click', () => copyText(STORE_ADDRESS, 'Alamat toko berhasil disalin'));
+      document.getElementById('copyPhoneBtn').addEventListener('click', () => copyText(STORE_PHONE, 'Nomor telepon berhasil disalin'));
+      document.getElementById('modalCopyMsgBtn').addEventListener('click', () => copyText(activeProductMsg, 'Pesan pertanyaan disalin'));
+
+      document.getElementById('closeProductModal').addEventListener('click', closeProductModal);
+      document.getElementById('productModal').addEventListener('click', (e) => {
+        if (e.target.id === 'productModal') closeProductModal();
+      });
+
+      document.getElementById('openAddReviewBtn').addEventListener('click', openAddReviewModal);
+      document.getElementById('closeAddReviewModal').addEventListener('click', closeAddReviewModal);
+      document.getElementById('cancelAddReviewBtn').addEventListener('click', closeAddReviewModal);
+      document.getElementById('addReviewModal').addEventListener('click', (e) => {
+        if (e.target.id === 'addReviewModal') closeAddReviewModal();
+      });
+
+      document.getElementById('addReviewForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reviewerName').value.trim();
+        const rating = Number(document.getElementById('reviewRating').value);
+        const time = document.getElementById('reviewTime').value.trim() || 'Ulasan Google Maps';
+        const comment = document.getElementById('reviewComment').value.trim();
+        if (!name || !comment) return;
+
+        customReviews.unshift({
+          id: 'rev_' + Date.now(),
+          name,
+          rating,
+          time,
+          comment
+        });
+        saveReviews();
+        currentReviewFilter = 'all';
+        renderReviews();
+        e.target.reset();
+        closeAddReviewModal();
+        showToast('Ulasan berhasil ditambahkan');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProductModal();
+          closeAddReviewModal();
+        }
+      });
+
+      updateLiveStatusAndHours();
+      renderCollections();
+      renderReviews();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
